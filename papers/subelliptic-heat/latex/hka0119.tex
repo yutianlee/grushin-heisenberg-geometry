@@ -1,0 +1,1331 @@
+\documentclass{myrsproca_new}
+
+
+
+
+%%%%%%%%%%% Defining Enunciations  %%%%%%%%%%%
+\newtheorem{theorem}{\bf Theorem}[section]
+\newtheorem{condition}{\bf Condition}[section]
+\newtheorem{corollary}{\bf Corollary}[section]
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%Math Symbols-------------------------------------------
+\def\Ai{\mathrm{Ai}\,}
+\def\csch{\mathrm{csch}\,}
+\renewcommand{\Re}{\mathrm{Re}\,}
+\renewcommand{\Im}{\mathrm{Im}\,}
+\renewcommand{\span}{\mathrm{span}\,}
+\newcommand{\D}{\mathcal{D}}
+
+\begin{document}
+
+\title{Heat Kernel Asymptotic Expansions for the Heisenberg SubLaplacian and the Grushin Operator}
+
+
+\author{Der-Chen Chang$^{1,2}$, and Yutian Li$^{3}$}
+\address{$^{1}$Department of Mathematics and Department of Computer Sciences, Georgetown University, Washington D.C. 20057, USA
+\\
+$^{2}$Department of Mathematics, Fu Jen Catholic University, Taipei 242, Taiwan, ROC
+\\
+$^{3}$Department of Mathematics, and Institute for Computational and Theoretical Studies,
+Hong Kong Baptist University, Kowloon, Hong Kong
+}
+
+\subject{35K08, 41A60, 53C17}
+
+\keywords{asymptotic expansions, heat kernel, Heisenberg group, Grushin operator, small-time asymptotics,
+saddle point method, geodesic, conjugate point}
+
+\corres{Yutian Li\\
+\email{yutianli@hkbu.edu.hk}}
+
+
+\begin{abstract}
+The subLaplacian on the Heisenberg group and the Grushin operator are typical examples of subelliptic operators.
+Their heat kernels are both given in the form of Laplace type integrals.
+By using Laplace's method, the method of stationary phase and the method of steepest descent,
+we derive the small-time asymptotic expansions for these heat kernels,
+which are related to the geodesic structure of the induced geometries.
+\end{abstract}
+
+
+\begin{fmtext}
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{Heat kernel asymptotics for the Laplace-Beltrami operator}
+It is well-known that much geometric information about a Riemannian manifold
+can be decoded from the small-time asymptotic expansions of the heat kernel
+(\textit{i.e.}, fundamental solution of the heat operator) of the associated Laplace-Beltrami operator.
+Let $(M,g)$ be a Riemannian manifold of $n$-dimension, $\rho(q_{_0},q)$ be the distance between two points $q_{_0},q\in M$,
+and $\Delta$ be the Laplace-Beltrami operator, and $p(t,q_{_0},q)$ be the heat kernel of $\Delta$.
+The celebrated result of Varadhan~\cite{Var1,Var2} reads
+\begin{equation}\label{eq:Var}
+\lim_{t\to0^+} t\,\log\big(p(t,q_{_0},q)\big)=-\frac{1}{2}\rho^2(q_{_0},q).
+\end{equation}
+\end{fmtext}
+\maketitle
+More precise small-time asymptotic approximations for $p(t,q_{_0},q)$ were investigated by many authors. As $t\to0^+$, $p(t,q_{_0},q)$
+has the following expansion
+\begin{equation}\label{eq:hk-asy}
+p(t,q_{_0},q)\sim \frac{1}{(2\pi t)^{n/2}}e^{-\frac1{2t}\rho^2(q_{_0},q)}\left\{a_0(q_{_0},q)+a_1(q_{_0},q)t^{1/2}+a_2(q_{_0},q)t+\cdots\right\},
+\end{equation}
+for $q_{_0}$ and $q$ are near points such that they are joined by a finite number of shortest geodesic along which they are not conjugate.
+The half-integer power terms vanish for manifold without boundary.
+If $q_{_0}$ and $q$ are conjugate to each other along the shortest geodesic,
+the asymptotic behavior of $p(t,q_{_0},q)$ will be different, namely,
+the leading power of $t$ in the expansion changes from $t^{-n/2}$ to $t^{-(n+k)/2}$ for some positive number $k$.
+The number $k$ appearing in the power is different for different situations.
+The details can be found in Molchanov's survey paper~\cite{Mol}.
+%The term of conjugate points is given in the Appendix.
+
+In the case when $M$ is compact, consider the heat kernel trace,
+\begin{equation}\label{eq:trace}
+\mathrm{trace}\,(p)=\int_{M} p(t,q,q)dV(q)=\sum_{j=1}^{\infty} e^{-t\lambda_j},
+\end{equation}
+where $0<\lambda_1\leq\lambda_2\leq \cdots$ are the eigenvalues of the Laplace-Beltrami operator
+with vanishing Dirichlet condition if $M$ has a nonempty boundary.
+M. Kac's famous question ``can one hear the shape of a drum''~\cite{Kac} concerns the extraction of geometric
+information of $M$ from the asymptotic expansion of the
+heat kernel trace.
+McKean-Singer~\cite{MS} showed that
+\begin{equation}\label{eq:trace_asy}
+\sum_{j=1}^{\infty} e^{-t\lambda_j}\sim \frac{C_0}{t^{n/2}}+\frac{C_1}{t^{(n-1)/2}}+\frac{C_2}{t^{(n-2)/2}}+\cdots,
+\qquad t\to0^+,
+\end{equation}
+where $C_0$, $C_1$ and $C_2$ are all global geometric quantities given by
+\begin{equation}\label{eq:Cs}
+C_0=\frac{\mathrm{vol}(M)}{(2\pi)^{n/2}},
+\quad
+C_1=\frac{A(\partial M)}{4(2\pi)^{(n-1)/2}},
+\quad
+C_2=\frac{\int_M  R(x)dx}{6(2\pi)^{(n-2)/2}},
+\end{equation}
+with $\mathrm{vol}(M)$, $A(\partial M)$ and $R(x)$ being the volume of $M$, the volume of boundary of $M$, and the scalar curvature, respectively.
+By the Hardy-Littlewood tauberian theorem, the leading term in the expansion (\ref{eq:trace_asy}) yields the classical Weyl's asymptotic formula~\cite{Weyl} for large eigenvalues
+\begin{equation}\label{eq:Weyl}
+\lambda_n\sim \left(\frac{n}{\mathrm{vol}(M)}\right)^{2/n},\qquad  n\to\infty.
+\end{equation}
+
+\medskip
+
+\subsection{Heat kernel asymptotics for subelliptic operators}
+On an $n$-dimensional Riemannian manifold $M$,
+one needs $n$ independent smooth vector fields $\{X_1,X_2,\cdots,X_n\}$ to introduce a metric $g$ given by the $n\times n$ positive definite matrix
+$\big(g(\frac{\partial}{\partial x_i},\frac{\partial}{\partial x_j})\big)_{n\times n}=(g_{ij})_{n\times n}$,
+and the Laplace-Beltrami operator is given by
+\begin{equation}\label{eq:L-B}
+\Delta=\frac12(\det g)^{1/2}\sum_{i,j=1}^n\frac{\partial}{\partial x^i}\left(g^{ij} g^{-1/2}\frac{\partial}{\partial x^j}\right),
+\end{equation}
+which is an elliptic operator. Here, $(g^{ij})$ is the inverse matrix of $(g_{ij})$.
+When one or several vector fields are missing, say, given $\{X_j\}_{j=1}^k$ with $k<n$,
+the possible generalizations of the elliptic operators, Riemannian geometries and their relations are of particular interest.
+
+H\"ormander~\cite{Hor} studied a class of operators called ``sum of squares of vector fields'' of the form
+\begin{equation}\label{eq:L}
+L=\frac12\sum_{j=1}^k X_j^2\,,
+\qquad\text{with}\quad
+X_j=\sum_{i=1}^n a_{ij}(x)\frac{\partial}{\partial x^i},
+\end{equation}
+where $a_i(x)$'s are smooth functions on $M$.
+ H\"ormander showed that $L$ is subelliptic (and hence hypoelliptic) if these vector fields satisfy the bracket-generating condition.
+The hypoellipticity means that $Lu=f$ has a smooth solution provided that $f$ is smooth.
+
+On the other hand, given a bracket generating vector fields $\{X_j\}_{j=1}^k$ with $k<n$,
+we can introduce a subRiemannian metric on $M$.
+The definition of the bracket generating condition
+and a brief description of the subRiemannian space $(M,\D,g)$ are provided in~\ref{sec:A}.
+
+It seems that subelliptic operators and subRiemannian geometries are natural generalizations of elliptic operators and Riemannian geometries.
+Now we return to our question, could one obtain geometric information of $(M,\D,g)$ from the small-time asymptotics of the heat kernel of $L$?
+%Several investigations have been done under this direction.
+
+Leandre~\cite{Lean1,Lean2} proved a result for the subelliptic heat kernels
+\begin{equation}\label{eq:Lean}
+\lim_{t\to0^+} t\,\log\big(p(t,q_{_0},q)\big)=-\frac{1}{2}d^2(q_{_0},q).
+\end{equation}
+Here, $d(q_{_0},q)$ denotes the subRiemannian distance between $q_{_0}$ and $q$.
+This result could be regarded as a generalization of Varadhan's (\ref{eq:Var}) to subelliptic operators.
+A refined asymptotic formula was then given by Ben Arous~\cite{BA},
+who showed that
+\begin{equation}
+p(t,q_{_0},q)\sim \frac{1}{t^{n/2}}e^{-\frac{d^2(q_{_0},q)}{2t}}\left[a_0(q_{_0},q)+O(t^{1/2})\right],
+\qquad t\to0^+.
+\end{equation}
+for $q_{_0}\neq q$ and $q$ is not on the cut-locus of $q_{_0}$.
+This is an analogue to the elliptic case given in (\ref{eq:hk-asy}).
+The above results suggest that subelliptic heat kernels have the similar small-time behavior as elliptic ones.
+However, the subelliptic operators also show some new phenomena.
+On the diagonal, \textit{i.e.} when $q_0=q$, Ben Arous and Leandre~\cite{BAL1,BAL2} proved
+\begin{equation}
+p(t,q,q)\sim \frac{C}{t^{Q/2}}+O(t^{(1-Q)/2}),
+\qquad t\to0^+.
+\end{equation}
+The asymptotic behavior of $p(t,q_{_0},q)$ is not known for $q\neq q_{_0}$ and $q$ is a cut point of $q_{_0}$.
+The recent breakthrough is given by Barilari, Boscain and Neel~\cite{BBN}, who showed that
+\begin{equation}
+p(t,q_{_0},q)\sim \frac{1}{(2\pi t)^{(n+k)/2}}e^{-\frac1{2t}d^2(q_{_0},q)}\left\{a_0(q_{_0},q)+o(1)\right\},
+\qquad t\to0^+,
+\end{equation}
+if $q\neq q_{_0}$ and $q$ is a cut point as well as a conjugate point of $q_{_0}$ along some shortest geodesic.
+Here, $k$ is a positive number that reflects `how conjugate'  the two points are,
+in particular, when there is a $k$-parameter family of shortest geodesics.
+This result can be regarded as an extension of Molchanov's result~\cite{Mol} on elliptic operators to subelliptic operators.
+The investigations on the heat kernel asymptotics for some subelliptic heat kernels are also carried out in detail by
+Brockett and Mansouri~\cite{BM} and S\'eguin and A. Mansouri~\cite{SegMan}.
+
+Note that only the first term is derived in the above results on small-time asymptotic behavior of the subelliptic heat kernel.
+The results for the elliptic operator in (\ref{eq:hk-asy}) and (\ref{eq:trace_asy})-(\ref{eq:Cs}) suggest
+the higher-order terms in the heat kernel asymptotic expansion will give interesting geometric quantities of the associated subRiemannian geometry.
+In the present paper, we shall use two examples as an illustration of how to derive the higher order terms in the heat kernel asymptotic expansions.
+
+\subsection{The Heisenberg subLaplacian and the Grushin operator}
+Two typical and simple examples of subelliptic operators are
+the subLaplacian on Heisenberg group and the Grushin operator.
+
+The $m$-th \textbf{Heisenberg group} is a nilpotent Lie group of step two on the manifold
+\begin{equation}
+\mathbb{H}^m\cong\mathbb C^m\times \mathbb R=\{(z,y)=(z_1,z_2,\cdots,z_m,y):\,\, z\in\mathbb C^m,y\in\mathbb R\},
+\end{equation}
+with the group law
+\begin{equation}
+(z,y)\circ(w,s)=\Big(z+w, y+s+2\,\Im\sum_{j=1}^m a_jz_j\overline{w_j}\Big),
+\end{equation}
+where $a_j$'s are positive parameters. For the sake of simplicity, we restrict ourselves on $\mathbb H^1=\{(x_1+ix_2,y)\}$, and assume $a_1=1/2$ without loss of generality.
+The vector fields
+\begin{equation}
+X_1=\frac{\partial}{\partial x_1}+x_2\frac{\partial}{\partial y},\qquad
+X_2=\frac{\partial}{\partial x_2}-x_1\frac{\partial}{\partial y},
+\end{equation}
+are left-invariant under the group law and bracket-generating, that is
+$[X_1,X_2]=2\frac{\partial}{\partial y}$ recovers the missing direction.
+Therefore, the subLaplacian
+\begin{equation}
+\Delta_H=\frac12(X_1^2+X_2^2),
+\end{equation}
+is subelliptic by H\"ormander's theorem.
+The heat kernel of $\Delta_H$ is well studied in literatures (see~\cite{Gav,Hul,BGG}).
+Thanks to the group structure, we can fix $q_{_0}$ to be the origin and let the other point $q(x_1,x_2,y)$ vary,
+and the heat kernel $p_t(x_1,x_2,y)$ is given as a Laplace integral
+\begin{equation}\label{eq:H-hk}
+p_t(x_1,x_2,y)=\frac{1}{(2\pi t)^2}\int_{-\infty}^\infty e^{-f(\tau)/t}V(\tau)\,d\tau,
+\end{equation}
+where the phase function (also known as the modified complex action function) is
+\begin{equation}\label{eq:H-f}
+f(\tau)=-i\tau y+\frac12\|x\|^2\tau\coth\tau,
+\qquad\text{with}\quad
+\|x\|^2=x_1^2+x_2^2\, ,
+\end{equation}
+and the amplitude function (also known as the volume element) is
+\begin{equation}\label{eq:H-V}
+V(\tau)=\frac{\tau}{\sinh\tau}.
+\end{equation}
+It is shown in \cite{BGG} that the critical points of $f(\tau)$ and the geodesics joining $q(x_1,x_2,y)$ and the origin are one-one correspondence,
+and each of the critical value of $f(\tau)$ is equal to half of square of the length of corresponding geodesic.
+
+The second example of subelliptic operators is introduced by Grushin~\cite{Grushin}.
+Consider the following vector fields on $\mathbb R^{m+1}=\{(x_1,x_2,\cdots,x_m,y)\}$
+\begin{equation}\label{eq:G-vf}
+X_j=\frac{\partial}{\partial x_j},\qquad Y_j=x_j\frac{\partial}{\partial y},\qquad  1\leq j\leq m.
+\end{equation}
+These vector fields give all $(m+1)$ directions on $\mathbb R^{m+1}$ except on $y$-axis, where their bracket
+$[X_j,Y_j]=\frac{\partial}{\partial y}$ gives the missing direction. The \textbf{Grushin operator}
+\begin{equation}
+\Delta_G=\frac12\sum_{j=1}^m (X_j^2+Y_j^2)=\frac12\sum_{j=1}^m\frac{\partial^2}{\partial x_j^2}+\frac12 (x_1^2+x_2^2+\cdots+ x_m^2)\frac{\partial^2}{\partial y^2}
+\end{equation}
+is therefore subelliptic by H\"ormander's theorem.
+When $m=1$, $\Delta_G$ is the classical Grushin operator and its heat kernel is constructed in~\cite{CCGGL},
+the general case of $m\geq 1$ is studied in~\cite{CCHL}. The heat kernel of $\Delta_G$ has the following form
+\begin{equation}\label{eq:G-hk}
+p_t(q_{_0},q)=\frac{1}{(2\pi t)^{(m+2)/2}}\int_{-\infty}^\infty e^{-g(\tau)/t}W(\tau)\,d\tau,
+\end{equation}
+where $q_{_0}(x_0,y_0)$ and $q(x,y)$ are two points in $\mathbb R^{m+1}$,
+the phase function (the modified complex action function) is
+\begin{equation}\label{eq:G-g}
+g(\tau)=-i\tau (y-y_0)+\frac{\tau}{2\sinh\tau}\left[(\|x\|^2+\|x_0\|^2)\cosh\tau-2\langle x,x_0\rangle\right]
+%g(\tau)=-i\tau(y-y_0)+\frac\tau4\left[(x+x_0)^2\tanh\frac\tau2+(x-x_0)^2\coth\frac\tau2\right].
+\end{equation}
+and the amplitude function (the volume element) is
+\begin{equation}\label{eq:G-W}
+W(\tau)=\left(\frac{\tau}{\sinh\tau}\right)^\frac m2.
+\end{equation}
+
+
+\medskip
+Note that the heat kernels (\ref{eq:H-hk}) and (\ref{eq:G-hk}) are both Laplace type integrals.
+To derive their small-time asymptotic expansions, we can use the techniques of integrals such as Laplace's method,
+the method of stationary phase and the method of steepest descent.
+The aim of the present paper is to use these techniques to establish the asymptotic expansions for the heat kernels (\ref{eq:H-hk}) and (\ref{eq:G-hk}),
+and to compute the first few coefficients.
+This will shed some light on the connection between the heat kernel asymptotics of the subelliptic heat kernel and the subRiemannian geometry.
+
+%\medskip
+%The remaining part of this paper is organized as follows.
+
+
+\section{Asymptotics for the heat kernel of the Heisenberg subLaplacian}
+\label{sec:Heisenberg}
+For the heat kernel (\ref{eq:H-hk}) of the Heisenberg group, we have the following result.
+
+\begin{theorem}
+The heat kernel $p_t (x_1 ,x_2 ,y)$ of the Heisenberg group given in (\ref{eq:H-hk}) has the following asymptotic expansions
+as $t\to0^+$:
+
+(I) when $(x,y)=(\mathbf{0},0)$,
+\begin{equation}
+p_t(0,0,0)=\frac{1}{8t^2};
+\end{equation}
+
+(II) when $(x,y)=(\mathbf{0},y)$ with $y\neq0$,
+\begin{equation}
+p_t(0,0,y)\sim \frac{1}{2t^2}\sum_{k=1}^\infty e^{-\frac{k\pi |y|}{t}}(-1)^{k+1}k;
+\end{equation}
+
+
+(III) when $x\neq\mathbf{0}$,
+\begin{equation}
+p_t(x_1,x_2,y)
+\sim\frac{1}{2\pi^2t^{3/2}}e^{-\frac{d^2(x_1,x_2,y)}{2t}}\sum_{n=0}^\infty \Gamma\left(n+\frac{1}{2}\right)D_n t^{n},
+\end{equation}
+where $d(x_1,x_2,y)$ is the subRiemannian distance between the origin and the point $(x_1,x_2,y)$,
+and the coefficients $D_n=\Gamma(n+\frac12)C_{2n}$ with $C_n$ given in (\ref{eq:2.36}) for $y=0$ and
+in $(\ref{eq:2.53})-(\ref{eq:2.54})$ for $y\neq0$.
+\end{theorem}
+
+\subsection{Case I: diagonal, i.e., $x_1=x_2=y=0$.}
+In this case, $f(\tau)=0$ and the integral in (\ref{eq:H-hk}) reduces to
+\begin{equation}
+p_t(0,0,0)=\frac{1}{(2\pi t)^2}\int_{-\infty}^\infty \frac{\tau}{\sinh \tau}d\tau=\frac{1}{8t^2}.
+\end{equation}
+
+
+\subsection{Case II: $x=(x_1,x_2)=(0,0)$ with $y\neq0$.}
+Without loss of generality, we assume $y>0$. Now the heat kernel is simply given as
+\begin{equation}
+p_t(0,0,y)=\frac{1}{(2\pi t)^2}\int_{-\infty}^\infty e^{i\tau y/t}\frac{\tau}{\sinh\tau}d\tau,
+\end{equation}
+which can be evaluated via the residue calculation.
+Note that each $ik\pi$, $k=1,2,\dots$, is a simple pole of $V(\tau)$
+with the residue being
+$e^{-\frac{k\pi y}{t}}(-1)^k ik\pi$.
+Then, we have
+\begin{equation}
+p_t(0,0,y)=\frac{1}{(2\pi t)^2}\sum_{k=1}^\infty e^{-\frac{k\pi y}{t}}(-1)^{k+1}2k\pi^2.
+\end{equation}
+Note that $k\pi y=\ell_k^2/2$ with $\ell_k$ denoting the length of the $k$-th geodesic joining $(0,0,y)$ and the origin
+so that $\ell_1$ gives the subRiemannian distance between these two points.
+Therefore, the leading term asymptotic approximation reads
+$$
+p_t(0,0,y)\sim \frac{1}{(2\pi t)^2} e^{-\frac{d^2(0,0,y)}{2t}}+\text{exponentially small terms}, \qquad t\to0^+.
+$$
+Here, $d(0,0,y)$ stands for the subRiemannian distance between $(0,0,y)$ and the origin.
+
+\subsection{Case III-1: $y=0$.}
+
+Now, the heat kernel (\ref{eq:H-hk}) takes the form
+\begin{equation}
+p_t(x_1,x_2,y)=\frac{1}{(2\pi t)^2}\int_{-\infty}^\infty e^{-\frac{\tau\coth(\tau)\|x\|^2}{2t}}\frac{\tau}{\sinh\tau}d\tau.
+\end{equation}
+Since the exponent $f(\tau)$ is real, the asymptotic expansion of the last integral as $t\to0^+$ can be derived by Laplace's method.
+For a description of this method; see~\cite{Wong}.
+
+We recall some properties of the phase function (the modified complex function)
+$$
+f(\tau)=\frac12\|x\|^2\tau\coth(\tau).
+$$
+The function $f(\tau)$ is real positive and has only one minimum point at $\tau=0$.
+That is $f'(\tau)=0\Leftrightarrow \tau=0$.
+This critical point corresponds to the unique geodesic connecting the point $(x_1,x_2,0)$ and the origin $(0,0,0)$,
+which is the line segment joining these two points.
+Moreover,
+$$
+f(0)=\frac12 \|x\|^2=\frac12 d^2(x_1,x_2,0),
+$$
+where $d(x_1,x_2,0)$ denotes the subRiemannian distance between the point $(x_1,x_2,0)$ and the origin.
+Now, $f$ and $V$ have the following Taylor's expansions at the point $\tau=0$:
+\begin{equation}
+f(\tau)=\frac12\|x\|^2\tau\coth\tau=\sum_{k=0}^\infty \alpha_k\tau^k
+\end{equation}
+\begin{equation}
+V(\tau)=\frac{\tau}{\sinh\tau}=\sum_{k=0}^\infty \beta_k\tau^k,
+\end{equation}
+where
+$$
+\alpha_0=\frac{\|x\|^2}{2},\quad \alpha_2=\frac{\|x\|^2}6,\quad \alpha_4=-\frac{\|x\|^2}{90},\quad \alpha_6=\frac{\|x\|^2}{945}, \quad \cdots,\quad \alpha_{2j+1}=0,
+$$
+$$
+\beta_0=1,\quad \beta_2=-\frac16,\quad \beta_4=\frac{7}{360},\quad \beta_6=-\frac{31}{15120},\quad \cdots,\quad \beta_{2j+1}=0.
+$$
+By Laplace's method, we have the small $t$ asymptotic expansion
+\begin{equation}
+\begin{aligned}
+p_t\sim &\frac1{(2\pi t)^2}e^{-\frac{f(0)}{t}}\sum_{n=0}^\infty2\Gamma\left(\frac{n+1}{2}\right)C_n t^{\frac{n+1}{2}}\\
+\sim&\frac{1}{2\pi^2t^{3/2}}e^{-\frac{\|x\|^2}{2t}}\sum_{n=0}^\infty \Gamma\left(\frac{n+1}{2}\right)C_n t^{n/2}
+\end{aligned}
+\end{equation}
+where the coefficients $C_n$ can be expressed in terms of $\alpha_k$ and $\beta_k$ with $0\leq k\leq n$.
+The first few coefficients are given by
+\begin{equation}\label{eq:2.36}
+C_0=\frac{\beta_0}{\alpha_0}=\frac{2}{\|x\|^2},\quad
+C_1=0,\quad
+C_2=\frac{1}{\alpha_0^3}\left(\beta_2-\frac{3\alpha_2\beta_0}{\alpha_0}\right)=-\frac{28}{3\|x\|^6},\quad
+C_3=0;
+\end{equation}
+see~\cite{Wong}.
+Other coefficients can be obtained iteratively by the method in~\cite{Woj} or \cite[eq. (28)]{LopPag}.
+
+
+
+\subsection{Case III-2: $x\neq 0$ and $y\neq0$}
+\label{sec:Heisenberg-V}
+As $t\to0^+$, the heat kernel in (\ref{eq:H-hk}) is a Laplace type integral with $1/t$ playing the role of a large parameter.
+Note that the action function $f(\tau)$ is analytic in $\tau$.
+Hence, we may apply Debye's method of steepest decent to derive the asymptotic expansion;
+see \cite[Sec. II.4]{Wong}.
+The basic idea is to deform the integration path to the steepest decent curve $\Gamma$,
+so that the following conditions hold:
+
+(a) $\Gamma$ passes the critical points of $f(z)$, \textit{i.e.} points such that $f'(z)=0$;
+
+(b) the imaginary part of $f(\tau)$ is a constant along $\Gamma$, (here $\Im f(z)=0$ on $\Gamma$).
+
+The term \textit{steepest descent}
+stems from condition (b) above, since $-\Re f(\tau)$ is steepest descent along the curve $\Gamma$.
+
+We first recall the results on $f(\tau)$ in~\cite{BGG}.  For $(x_1,x_2)\neq(0,0)$, $f(\tau)$ has finitely many of critical points, all are purely imaginary.
+Denote these saddle points as $\tau_j=i\theta_j$, $j=1,2,\dots, p$, with $0<\theta_1<\theta_2<\cdots<\theta_p$, see Figure~\ref{fig:1} (b).
+It is known that
+\begin{equation}
+f(\tau_j)=\frac{1}{2}\ell_j^2, \qquad j=0,1,\dots,p,
+\end{equation}
+where $\ell_j$ is the length of the $j$-th geodesic joining $(x_1,x_2,y)$ and the origin. In particular, the first critical point gives the smallest critical value,
+$$
+f(\tau_1)=\frac12 d^2(x_1,x_2,y)
+$$
+with $d(x_1,x_2,y)=\ell_1$ denoting the subRiemannian (Carnot-Carath\'eodory) distance between $(x_1,x_2,y)$ and the origin.
+Since other critical values are larger than the first one, the contributions of these critical points are
+exponentially small compared with the first critical point.
+%Recall the function $f(\tau)$ is given in (\ref{eq:H-f}).
+Write $\tau=a+i b$ with $a, b$ both real. The imaginary part of $f(\tau)$ defined in (\ref{eq:H-f}) is
+\begin{equation}
+\Im f(\tau)=-ay+\frac12\|x\|^2\frac{-a\sin b\cos b+b\sinh a\cosh a}{\sinh^2 a+ \sin^2b}.
+\end{equation}
+Note that $\Im f(\tau_1)=\Im f(i\theta_1)=0$.
+The steepest descent path is plotted in Figure~\ref{fig:1}, where we choose $\|x\|^2=2$ and $y=5$ for illustration:
+there are three critical points $\tau_j=i\theta_j$, $j=1,2,3$ with $0<\theta_1<\pi<\theta_2<\theta_3<2\pi$.
+They are the intersecting points of the steepest path with the imaginary axis.
+
+\begin{figure}[!h]
+    \includegraphics[width=0.45\textwidth]{contour.eps}
+    \includegraphics[width=0.45\textwidth]{mu.eps}
+\caption{(a) Complex $\tau$ plane: the curve is the steepest descent path for $f(\tau)$;
+and the horizontal line is the steepest descent path for $f_2(\tau)$.
+(b) The function $\mu(\theta)$: the solutions of $\mu(\theta)=2y/\|x\|^2$ give the saddle points $\tau_j=i\theta_j$.
+Parameters: $\|x\|^2=2$, $y=5$.
+}
+\label{fig:1}
+\end{figure}
+
+
+The Taylor expansions of $f$ and $V$ and the first saddle point $\tau=\tau_1$ are
+\begin{equation}\label{eq:fv-exp}
+f(\tau)=\sum_{k=0}^\infty a_k(\tau-\tau_1)^k,
+\qquad
+V(\tau)=\sum_{k=0}^\infty b_k(\tau-\tau_1)^{k+\alpha-1},
+\end{equation}
+with $\alpha=1$.
+By the method of steepest descent, we have
+\begin{equation}\label{eq:asym_h3}
+\begin{aligned}
+p_t(x_1,x_2,y)
+&\sim\frac{e^{-\frac{d^2}{2t}}}{(2\pi t)^2}\sum_{n=0}^\infty C_n\Gamma\Big(\frac {n+1}{2}\Big)t^{\frac{n+1}{2}}\\
+&\sim\frac{e^{-\frac{d^2}{2t}}}{(2\pi )^2t^\frac32}\sum_{n=0}^\infty C_n\Gamma\Big(\frac {n+1}{2}\Big)t^{\frac{n}{2}},
+\end{aligned}
+\end{equation}
+where the coefficients $C_n$ can be derived iteratively; see~\cite[\S II.4]{Wong}.
+We follow the method described in~\cite{LopPag} to obtain these coefficients $C_n$.
+A simple calculation yields
+\begin{equation}
+f'(\tau)=-i y+i\frac12 \mu(-i\tau)\|x\|^2
+\quad
+\text{and}
+\quad
+f''(\tau)=\frac12\mu'(-i\tau)\|x\|^2,
+\end{equation}
+where
+\begin{equation}
+\mu(\varphi)=\frac{\varphi}{\sin^2\varphi}-\cot\varphi;
+\end{equation}
+see \cite[eq. (1.26)]{BGG}.
+By Lemma 1.33 of~\cite{BGG}, we have $\mu'(\varphi)>0$ for $0<\varphi<\pi$,
+and hence $f^{(2)}(\tau_1)>0$,
+which implies that $\tau=\tau_1$ is a saddle point of order one.
+Moreover, we also have $f^{(3)}(\tau_1)>0$. Thus,
+$$
+f(\tau)=f(\tau_1)+f^{(2)}(\tau_1)\frac{(\tau-\tau_1)^2}{2}+f^{(3)}(\tau_1)\frac{(\tau-\tau_1)^3}{6}+\cdots.
+$$
+Follow the notations of~\cite{LopPag},
+\begin{equation}\label{eq:mp}
+m=\min\{k>1\,;\, f^{(k)}(\tau_1)\neq0\},
+\qquad
+p=\min\{k> m\,;\, f^{(k)}(\tau_1)\neq0\}.
+\end{equation}
+In our case $m=2$ and $p=3$.
+Now, we split the phase function into two terms
+\begin{equation}
+f(\tau)=f_2(\tau)+\tau^3f_3(\tau),
+\end{equation}
+with
+\begin{equation}
+f_2(\tau)=:f(\tau_1)+\frac{f^{(2)}(\tau_1)}{2!}(\tau-\tau_1)^2,
+\end{equation}
+\begin{equation}
+f_3(\tau):=\frac{f(\tau)-f_2(\tau)}{\tau^3}=\frac{f^{(3)}(\tau_1)}{3!}+\frac{f^{(4)}(\tau_1)}{4!}(\tau-\tau_1)+\cdots.
+\end{equation}
+The idea used in \cite{LopPag} is to deform the contour into a steepest descent path of $f_2(\tau)$ instead of that of $f(\tau)$,
+seeking for the simplicity.
+Notice that $f_2(\tau)$ is a polynomial of degree two, and $\Im f_2(\tau_1)=\Im f(\tau_1)=0$,
+so the steepest descent path for $f_2(\tau)$ is the horizontal line,
+which is plotted in Figure~\ref{fig:1} with a straight line passing $\tau_1$.
+This contour is divided into two semi-infinite lines
+\begin{equation}
+\Gamma_k=\left\{\tau\in\mathbb C;\quad \tau=\tau_1+re^{i k\pi},\quad r\geq0\right\},\qquad k=0,1.
+\end{equation}
+Then the integral in (\ref{eq:H-hk}) becomes an Laplace integral over $r$, and any method for computing the coefficients
+of Laplace's methods can be applied.
+Follow the approach in~\cite{LopPag}, the coefficients $C_n$ in the expansion (\ref{eq:asym_h3}) are given by
+\begin{equation}\label{eq:24}
+C_n=c_n(0)+c_n(1),
+\end{equation}
+with $c_n(1)=(-1)^nc_n(0)$ and the Laplace's coefficients $c_n(0)$
+being calculated recursively by Wojdylo's method~\cite[p. 71]{Woj}
+\begin{equation}\label{eq:25}
+c_n(0)=\frac{1}{m\Gamma(\frac{n+\alpha}{m})}\sum_{k=0}^n b_{n-k}\sum_{s=0}^k\frac{(-1)^s}{a_m^{(n+\alpha)/m+s}}\frac{B_{k,s}}{s!}\Gamma\left(\frac{n+\alpha}{m}+s\right).
+\end{equation}
+Here, $b_k$ is given in (\ref{eq:fv-exp}) and the partial ordinary Bell polynomials $B_{n,k}$ are defined by
+\begin{equation}\label{eq:26}
+B_{0,0}=1,\quad B_{n,0}=0,\qquad
+B_{n,k}=\sum_{j=k-1}^{n-p+m}a_{n+m-j}B_{j,k-1},
+\qquad n\geq k\geq 1.
+\end{equation}
+Recall that
+\begin{equation}
+a_n=\frac1{n!}f^{(n)}(\tau_1)=-\frac{(-i)^n}{2n!}\mu^{(n-1)}(-i\tau_1)\|x\|^2,\qquad n\geq 2.
+\end{equation}
+The first few terms of $B_{n,k}$ are given by
+$$
+B_{1,1}=\frac{1}{4}\|x\|^2\mu',
+\quad
+B_{2,1}=\frac{-i}{12}\|x\|^2\mu'',
+\quad
+B_{2,2}=\frac{1}{16}\|x\|^4\left(\mu'\right)^2,
+$$
+$$
+B_{3,1}=\frac{-1}{48}\|x\|^2\mu''',
+\quad
+B_{3,2}=\frac{-i}{24}\mu'\mu'',
+\quad
+B_{3,3}=\frac{1}{64}\|x\|^6\left(\mu'\right)^3.
+$$
+with $\mu':=\mu'(-i\tau_1)$, $\mu'':=\mu''(-i\tau_1)$ and $\mu''':=\mu'''(-i\tau_1)$.
+%In general,
+%$$
+%B_{n,k}=\sum_{j_1+j_2+j_3+\cdots j_k=n+1}^{2\leq j_1,j_2,\cdots j_k\leq n+1}a_{j_1}a_{j_2}a_{j_3}\cdots a_{j_k}.
+%$$
+A slight calculation yields
+\begin{equation}\label{eq:2.53}
+C_0=\frac{b_0}{a_2^{1/2}}=\frac{\tau_1}{\sinh\tau_1}\frac{2}{\|x\|}\sqrt{\frac{1}{\mu'(-i\tau_1)}}=\frac{\theta_1}{\|x\|}\sqrt{\frac{2\sin\theta_1}{\sin\theta_1-\theta_1\cos\theta_1}},
+\end{equation}
+\begin{equation}\label{eq:2.54}
+C_2=\frac{b_2-\frac32 b_1-\frac32\frac{a_3}{a_2}b_0+\frac{15}{8}b_0}{a_2^{3/2}}
+\end{equation}
+\begin{equation}
+C_{2j+1}=0,\qquad j=0,1,2,3,\cdots,
+\end{equation}
+where
+$$
+a_2=\frac{\sin\theta_1-\theta_1\cos\theta_1}{2\sin^3\theta_1}\|x\|^2,
+\quad
+a_3=\frac{\theta_1+2\theta_1\cos^2\theta_1+3\sin\theta_1\cos\theta_1}{6\sin^4\theta_1}\|x\|^2,
+$$
+$$
+b_0=\frac{\theta_1}{\sin\theta_1},
+\quad
+b_1=\frac{\sin\theta_1-\theta_1\cos\theta_1}{\sin^2\theta_1},
+\quad
+b_2=\frac{\theta_1(1+\cos^2\theta_1)-2\sin\theta_1\cos\theta_1}{\sin^3\theta_1}.
+$$
+
+\subsection{Some observations}
+We have the following form of asymptotics for the heat kernel
+\begin{equation}\label{eq:2.55}
+p_t(x_1,x_2,y)\sim\frac{C}{t^{\alpha}}e^{-\frac{d^2}{2t}},
+\end{equation}
+where $C$ and $\alpha$ are constants and $d$ is the Carnot-Carath\'eodory distance between $(x_1,x_2,y)$ and the origin.
+We note that the power of $t$, $\alpha$, varies. Namely,
+\begin{equation}\label{eq:2.56}
+2\alpha=\left\{\begin{aligned}
+&4=Q>n,\qquad &\text{when\,\,} x=0,\quad y=0,\qquad&\text{diagonal}; \\
+&4=n+1,\qquad &\text{when\,\,} x=0,\quad y\neq0,\qquad&\text{off-diagonal and cut-conjugate}; \\
+&3=n,\qquad &\text{when\,\,} x\neq0,\qquad&\text{off-diagonal and not cut-conjugate}.
+\end{aligned}
+\right.
+\end{equation}
+Here, $n=3$ is the topological dimension and $Q$ is the Hausdorff dimension; cf. eq. (\ref{eq:Hausdorff}).
+This agrees with the previous result on the asymptotics for the heat kernels on the diagonal,
+\textit{i.e.} when the $(x_1,x_2,y)=(0,0,0)$;
+see~\cite{BBN,BA,BAL1,BAL2}.
+
+
+
+\section{Asymptotics for the heat kernel of the Grushin operator}
+
+The geodesic structure of the Grushin plane is similar to the Heisenberg case.
+However, we do have exceptional geodesics in Grushin case,
+which do not correspond to the critical points of $g(\tau)$ but the singularities of $g(\tau)$ and $W(\tau)$,
+see~\cite{CCHL,CCGGL,ChangLi}.
+All the geodesics correspond to $\tau_k=i\eta_k$ with $0<\eta_1\leq\eta_2\leq\eta_3\leq\cdots$
+being a (finite or infinite) sequence of positive numbers.
+A geodesic is referred to as exceptional if it corresponds to $\eta$ being an integer multiple of $\pi$,
+otherwise we call it is a generic geodesic.
+Note that $\tau=i k\pi$, $k\in\mathbb Z$, is a singularity of both $g(\tau)$ and $W(\tau)$ given in (\ref{eq:G-g}) and (\ref{eq:G-W}).
+There is an exceptional geodesic corresponding to $\eta_k=j\pi$ for some positive integer $j$
+appears when (i) $x=x_0\neq0$ or (ii) $x=-x_0\neq0$.
+Moreover, the first geodesic is always generic in case (i), \textit{i.e.} $0<\eta_1<\pi\leq\eta_2$.
+However, the first geodesic might be exceptional in case (ii), that is $\eta_1=\pi=\eta_2$ or $\eta_1=\pi<\eta_2$.
+
+
+
+In this section, we shall derive the following result for the Grushin heat kernel with $m=1$.
+\begin{theorem}
+The heat kernel $p_t (x_0,y_0;x ,y)$ of the Grushin operator given in (\ref{eq:G-hk}) with $m=1$
+has the following asymptotic expansions as $t\to0^+$:
+
+(I) when $x=x_0=0$ and $y=y_0$,
+\begin{equation}\label{eq:G-I}
+p_t(x,y;x,y)
+=\frac{1}{(2\pi t)^{3/2}}\int_{-\infty}^\infty \left(\frac{\tau}{\sinh\tau}\right)^\frac12\,d\tau;
+\end{equation}
+
+(II) when $x=x_0\neq0$ and $y=y_0$,
+\begin{equation}\label{eq:G-II}
+p_t(x,y;x,y)
+\sim\frac{2}{(2\pi )^{3/2}t}\sum_{s=0}^\infty\Gamma\Big(\frac{s+1}{2}\Big) c_{2s} t^{s},
+\end{equation}
+where $c_s$ is given in (\ref{eq:362});
+
+(III) when $x=-x_0\neq0$ and $|y-y_0|=\frac{\pi}{2}x^2$,
+\begin{equation}\label{eq:G-III}
+p_t(x_0,y_0;x,y)
+\sim \frac{e^{-\frac{d^2(q_0,q)}{2t}}}{(2\pi)^{3/2} t^{5/4}}
+\sum_{s=0}^\infty \Gamma\Big(s+\frac14\Big)D_st^{s};
+\end{equation}
+
+(IV) other cases,
+\begin{equation}\label{eq:G-IV}
+p_t(x_0,y_0;x,y)
+\sim\frac{e^{-\frac{d^2(q_0,q)}{2t}}}{(2\pi)^{3/2}t}\sum_{s=0}^\infty \Gamma\left(s+\frac{1}{2}\right)D_s t^{s},
+\end{equation}
+where $d(q_0,q)$ is the subRiemannian distance between the points $q_0(x_0,y_0)$ and $q(x,y)$,
+$D_s=C_{2s}$,
+and $C_s$ can be computed by formulas in (\ref{eq:24})-(\ref{eq:26}) with $m=2$, $p=3$, $\alpha=1$ and $a_s$, $b_s$ given in (\ref{eq:52}).
+\end{theorem}
+
+
+When $x=x_0=0$, $y=y_0$, the function $g(\tau)$ in (\ref{eq:G-g}) is identically equal to zero,
+the result in (\ref{eq:G-I}) follows immediately.
+In what follows, we shall derive the results in Cases (II)--(IV).
+
+\subsection{Case II: $x=x_0\neq0$ and $y=y_0$}
+Now, the phase function simplifies to
+$$
+g(\tau)=x^2 \tau\tanh\frac{\tau}{2},
+$$
+which is real positive-valued and has one minimum at $\tau=0$.
+Therefore, we can use the Laplace's method to derive the asymptotic expansion for (\ref{eq:G-hk}).
+Note that $g(\tau)$ and $W(\tau)$ are even functions, hence
+$$
+p_t=\frac{2}{(2\pi t)^{3/2}}\int_0^\infty e^{-g(\tau)/t}W(\tau)d\tau.
+$$
+The series expansion of $g$ and $W$ are
+\begin{equation}\label{eq:gW-exp1}
+g(\tau)=\frac{x^2}2\tau^2-\frac{x^2}{24}\tau^4+\cdots =\sum_{k=0}^\infty a_k \tau^k,
+\quad
+W(\tau)=1-\frac{1}{12}\tau^2+\cdots=\sum_{k=0}^\infty b_k \tau^k.
+\end{equation}
+In the notations of (\ref{eq:mp}), $m=2$, $p=4$.
+By Laplace's method
+$$
+\begin{aligned}
+p_t\sim&\frac{2}{(2\pi t)^{3/2}}\sum_{s=0}^\infty\Gamma\Big(\frac{s+1}{2}\Big) c_s t^{\frac{s+1}{2}}\\
+\sim&\frac{2}{(2\pi )^{3/2}t}\sum_{s=0}^\infty\Gamma\Big(\frac{s+1}{2}\Big) c_s t^{s/2},
+\qquad
+t\to 0^+,
+\end{aligned}
+$$
+where the coefficients $c_s$ can be calculated by Wojdylo's formula in (\ref{eq:25})-(\ref{eq:26})
+with $a_k$ and $b_k$ given in (\ref{eq:gW-exp1}).
+A slight calculation shows
+\begin{equation}\label{eq:362}
+c_0=\frac{\sqrt{2}}{2|x|},
+\quad
+c_1=0,
+\quad
+c_2=\frac{\sqrt{2}}{24 |x|^3},
+\quad
+c_4=\frac{-\sqrt{2}}{320|x|^5},
+\quad
+c_5=0.
+\end{equation}
+
+
+
+\subsection{Case III: $x=-x_0\neq0$ and $|y-y_0|=\frac\pi2 x^2$}
+Now,
+\begin{equation}
+g(\tau)=-i\tau(y-y_0)+x^2\tau\coth\frac\tau2=\tau x^2\left[\coth\frac\tau2-i\frac\pi2\right].
+\end{equation}
+It is readily seen that
+$$
+g(\tau;x_0,y_0;x,y)=f(\tau/2;2x,0,y-y_0),
+$$
+where $f$ is the modified complex action function of the Heisenberg subLaplacian given in (\ref{eq:H-f}).
+Now $g(\tau)$ has only one saddle point $\tau_1=i\pi$, which is also a branch point of $W(\tau)$.
+The saddle point corresponds to a generic geodesic, and the branch point corresponds to an exceptional geodesic,
+and these two geodesic coincide.
+The asymptoics of the heat kernel (\ref{eq:G-hk}) can be derived in a similar method as that used in the Heisenberg case.
+The coalescing of a saddle point and a branch point is treated in~\cite[Ch. VII, \S3]{Wong}.
+The result in~\cite{LopPag} also applies to this case.
+To this end, we first expand $g(\tau)$ and $W(\tau)$ at $\tau_1=i\pi$,
+\begin{equation}\label{eq:gW-exp}
+g(\tau)-g(\tau_1)=\sum_{s=2}^\infty a_s (\tau-\tau_1)^s,
+\qquad
+W(\tau)=\sum_{s=0}^\infty b_s (\tau-i\pi)^{s-1/2},
+\quad
+|\tau-i\pi|<\pi.
+\end{equation}
+The first few coefficients are
+$$
+a_0=\frac12\pi^2,\qquad
+a_1=0,\qquad
+a_2=\frac12,\qquad
+a_3=-\frac{i\pi}{24},
+$$
+$$
+b_0=(-i\pi)^{1/2},\qquad
+b_1=\frac1{2\sqrt{\pi}}(-i)^{3/2},\quad
+b_2=\left(\frac1{8\pi^2}-\frac{1}{12}\right)(-i\pi)^{1/2},\quad \cdots
+$$
+In the notations of~\cite{LopPag}, $m=2$, $p=3$, and $\alpha=\frac12$.
+Then, the asymptotic expansion of the heat kernel is given by
+\begin{equation}
+\begin{aligned}
+p_t(x_0,y_0;x,y)
+\sim&\frac{e^{-g(\tau_1)/t}}{(2\pi t)^{3/2}}
+\sum_{s=0}^\infty \Gamma\Big(\frac{s}{2}+\frac14\Big)C_st^{\frac{s}{2}+\frac14}\\
+\sim&\frac{e^{-\frac{d^2(q_0,q)}{2t}}}{(2\pi)^{3/2} t^{5/4}}
+\sum_{s=0}^\infty \Gamma\Big(\frac{s}{2}+\frac14\Big)C_st^{\frac{s}{2}}
+\end{aligned}
+\end{equation}
+as $t\to0^+$. The coefficients $C_s$ are calculated by the formulas in
+(\ref{eq:24})-(\ref{eq:26}) with $m=2$, $p=3$ and $\alpha=1/2$, and $a_s$, $b_s$ given in (\ref{eq:gW-exp}).
+
+
+
+\subsection{Case IV-1: $x=x_0=0$ and $y\neq y_0$.}
+We assume $y>y_0$ without loss of generality. Now, the heat kernel in (\ref{eq:G-hk}) becomes
+\begin{equation}\label{eq:G-hk-1}
+p_t(x_0,y_0;x,y)=\frac{1}{(2\pi t)^\frac32}\int_{-\infty}^\infty e^{i\tau\frac{y-y_0}{t}}\left(\frac{\tau}{\sinh\tau}\right)^\frac12 d\tau.
+\end{equation}
+Note that, $\tau_k=i k\pi$, $k=1,2,3,\cdots$, are branch points of $W(\tau)$,
+and each of these singularities corresponds to a pair of geodesics joining $(0,y_0)$ and $(0,y)$.
+Since the contribution of all the other singularities is exponentially small compared with the first one, we just concentrate on the first one $\tau_1=i\pi$.
+Recall the series expansion of $W(\tau)$ given in (\ref{eq:gW-exp}).
+By the change of variables
+$$
+\tau\quad \mapsto\quad u:\qquad i(\tau-i\pi)\frac{y-y_0}{t}=u
+$$
+and deforming the integral path to the Hankel loop reduce the integral in (\ref{eq:G-hk-1}) to
+\begin{equation}
+p_t(x_0,y_0;x,y)=\frac{1}{(2\pi t)^\frac32}e^{-\frac{\pi(y-y_0)}{t}}
+\int_{-\infty}^{(0+)} e^{u}\sum_{s=0}^\infty \left(\frac{-it}{y-y_0}\right)^{s+1/2} w_s u^{n-1/2}   du
+\end{equation}
+To derive the asymptotic expansion, we recall the Hankel's loop integral representation of the gamma function
+\begin{equation}\label{eq:gamma}
+\frac{1}{\Gamma(-\lambda)}=\frac{1}{2\pi i}\int_{-\infty}^{(0+)}u^{\lambda}e^{u}du;
+\end{equation}
+see~\cite{Olver} or \cite[eq. (5.9.2)]{NIST}.
+Thus,
+\begin{equation}
+\begin{aligned}
+p_t(x_0,y_0;x,y)\sim&\frac{1}{(2\pi t)^\frac32}e^{-\frac{\pi(y-y_0)}{t}}\sum_{s=0}^\infty \left(\frac{-it}{y-y_0}\right)^{s-1/2} w_s   \frac{2\pi t}{y-y_0} \frac{1}{\Gamma(\frac12-n)}\\
+\sim&\frac{1}{2\pi t}e^{-\frac{\pi(y-y_0)}{t}}\sum_{s=0}^\infty  \frac{\sqrt{2\pi}}{\Gamma(\frac12-s)}\frac{(-i)^{s-1/2}w_s}{(y-y_0)^{s+1/2}}t^s\\
+\sim&\frac{1}{2\pi t}e^{-\frac{d^2(q_0,q)}{2t}}\sum_{s=0}^\infty  \frac{\sqrt{2\pi}}{\Gamma(\frac12-s)}\frac{(-i)^{s-1/2}w_s}{(y-y_0)^{s+1/2}}t^s\\
+\end{aligned}
+\end{equation}
+as $t\to0^+$.
+Here, we have made use the fact that
+$\pi(y-y_0)=d^2(q_0;q)/2$ with $d(q_0;q)$ denoting the subRiemannian distance between the two points $q_0(0,y_0)$ and $q(0,y)$.
+
+
+\subsection{Case IV-2: $x=-x_0\neq0$ and $|y-y_0|>\frac\pi2 x^2$}
+In this case, there are finitely many of geodesic connections, corresponding to $\tau_k=i\eta_k$ with $\eta_1=\pi<\eta_2\leq\cdots\leq \eta_p$.
+The shortest geodesic is the exceptional geodesic corresponding to $\tau_1=i\pi$.
+From the integral point of view, the main contribution comes from the first singularity of $W(\tau)$, that is $\tau_1=i\pi$.
+
+The asymptotic expansion of (\ref{eq:G-hk}) can be derived in a same manner as in Case (III-1).
+Make the change of variables
+\begin{equation}\label{eq:u}
+u=-\frac{g(\tau)-g(\tau_1)}{t}=\frac1t\sum_{s=1}^\infty g_s (\tau-\tau_1)^s,\qquad g_s=-\frac{g^{(s)}(\tau_1)}{s!}.
+\end{equation}
+By the inverse function theorem,
+$$
+\tau-\tau_1=\sum_{s=1}^\infty \alpha_s t^su^{s}.
+$$
+Differentiating the last equation with respect to $u$ and using (\ref{eq:gW-exp}), one has
+$$
+W(\tau)\frac{d\tau}{du}=\sum_{s=0}^\infty c_s t^{\frac{s+1}{2}}u^{\frac{s-1}{2}}.
+$$
+A slight calculation yields
+\begin{equation}
+c_0=b_0\sqrt{\alpha_1}=\frac{b_0}{(-g_1)^{1/2}},
+\qquad
+c_1=\frac{3b_0\alpha_2+2b_1\alpha_1^2}{2\sqrt{\alpha_1}}.
+\end{equation}
+
+Under the change of variables (\ref{eq:u}), the integral in (\ref{eq:G-hk}) reduces to a Hankel's loop integral
+\begin{equation}
+p_t(x,y;x_0,y_0)=\frac{1}{(2\pi)^{3/2} t}e^{-\frac{d^2}{2t}}
+\int_{-\infty}^{(0+)} e^{u}\sum_{s=0}^\infty c_st^{\frac s2} u^{\frac{s-1}{2}} du,
+\end{equation}
+where $d^2/2=g(\tau_1)$ and $d$ is the subRiemannian distance between the two points $(x_0,y_0)$ and $(x,y)$.
+Using the integral representation in (\ref{eq:gamma}) and Watson's lemma, one has
+\begin{equation}
+p_t(x,y;x_0,y_0)\sim
+\frac{1}{2\pi t}e^{-\frac{d^2(q_0,q)}{2t}}\sum_{s=0}^\infty \frac{\sqrt{2\pi}}{\Gamma(\frac{1-s}{2})}c_s t^{s/2},
+\end{equation}
+as $t\to0^+$. Indeed, all the terms with odd $s$ vanish since
+$1/\Gamma(\frac{1-s}{2})=0$.
+
+\subsection{Case IV-3: other cases.}
+What left are the following cases:
+
+
+(a) $x\neq \pm x_0$. Here, $x_0$ or $x$ can be zero;
+
+(b) $x=-x_0\neq 0$ and $|y-y_0|<\frac\pi2x^2$;
+
+(c) $x=x_0\neq0$.
+
+
+The geodesics in Cases (a) and (b) are all generic geodesics.
+There might be exceptional geodesic(s) in case (c), but the shortest geodesic is generic.
+In all these three cases, the action function $g(\tau)$ has finite number of critical points (saddle points)
+$\tau_k=i\eta_k$, $k=1,2,\cdots,p$, with $0<\eta_1<\pi\leq\eta_2<\cdots\leq\eta_p$.
+Here, $p$ is a positive integer.
+The first saddle point $\tau_1$ will give the main contribution in the asymptotic approximation of (\ref{eq:G-hk}),
+and all the other saddle points contribute exponentially small and hence negligible.
+At the first saddle point $\tau_1$, $g$ and $W$ have the following Taylor expansions,
+\begin{equation}\label{eq:52}
+g(\tau)-g(\tau_1)=\sum_{s=2}^\infty a_s(\tau-\tau_1)^{s},
+\qquad
+W(\tau)=\sum_{s=0}^\infty b_s(\tau-\tau_1)^s.
+\end{equation}
+Then, the method of saddle point yields
+\begin{equation}\label{eq:3.74}
+\begin{aligned}
+p_t(x,y;x_0,y_0)
+&\sim\frac{e^{-\frac{d^2}{2t}}}{(2\pi t)^{3/2}}\sum_{n=0}^\infty C_n\Gamma\Big(\frac {n+1}{2}\Big)t^{\frac{n+1}{2}}\\
+&\sim\frac{e^{-\frac{d^2}{2t}}}{(2\pi)^{3/2}t}\sum_{n=0}^\infty C_n\Gamma\Big(\frac {n+1}{2}\Big)t^{\frac{n}{2}},
+\end{aligned}
+\end{equation}
+as $t\to 0^+$. Here, $d^2/2=g(\tau_1)$ and $d$ is the subRiemannian distance between the two points $(x_0,y_0)$ and $(x,y)$.
+The coefficients of $C_n$ can be obtained by the same manner as in Section~\ref{sec:Heisenberg}.
+The $C_n$'s can be computed by formulas in (\ref{eq:24})-(\ref{eq:26}) with $m=2$, $p=3$, $\alpha=1$ and $a_s$, $b_s$ given in (\ref{eq:52}).
+
+\subsection{Some observations}
+
+The heat kernel of the Grushin operator has the small-time asymtotics in the following form
+$$
+p_t(x_0,y_0;x,y)\sim \frac{C}{t^{\alpha}}e^{-\frac{d^2}{2t}},
+$$
+where $C$ is a constant, $d$ is the subRiemannian distance between the points $q_0(x_0,y_0)$ and $q(x,y)$, and
+$$
+2\alpha=\left\{
+\begin{aligned}
+&3=Q>n,  \qquad & x=x_0=0,\quad y=y_0,\quad\text{diagonal};\\
+&2=Q=n,  \qquad & x=x_0\neq0,\quad y=y_0,\quad\text{diagonal};\\
+&5/2=n+1/2,  \quad  &x=-x_0\neq0, \quad |y-y_0|=\pi x^2/2,
+\\&&\quad\text{off-diagonal and cut-conjugate};\\
+&2=n, \qquad &\text{off-diagonal and not cut-conjugate points}.
+\end{aligned}
+\right.
+$$
+Here, $n=2$ is the topological dimension and $Q$ is the Hausdorff dimension.
+We see that in most of the cases $\alpha=Q/2$.
+The case of $2\alpha=5/2$ corresponds to the situation when $(x_0,y_0)$ and $(x,y)$ are cut-conjugate points; see ~\cite{BBN}.
+%This case corresponds to the existence of a generic geodesic which is shortest.
+%The exceptional geodesics are solutions of the Hamiltonian system but not solutions of the Hamilton-Jacobi equation.
+%In the terminology in~\cite{CC} , the shortest geodesic is a normal but singular curve.
+
+Case II two is the diagonal case, for which we have
+$$
+p_t(x,y;x,y)\sim \frac{1}{2\pi t |x|}\left(1+\frac{1}{24|x|^2}t+\cdots\right),
+\qquad \text{as}\quad t\to0^+.
+$$
+The second term here is related to the scalar curvature in the sense that
+$\frac{1}{24|x|^2}=-\frac{R(x,y)}{96}$. The scalar curvature $R(x,y)$ is calculated in~\ref{sec:C}.
+
+
+\section{Uniform asymptotic expansions, the discontinuity of $\alpha$}
+
+\subsection{Heisenberg subLaplacian}
+Let us consider the Heisenberg case first. We have shown that the leading power of $t$
+in the small-time asymptotic expansion for the heat kernel (\ref{eq:H-hk}) varies as the point $(x_1,x_2,y)$ varies.
+To be precise, as $(x_1,x_2)$ approaches $(0,0)$, the power $\alpha$ of $t$ changes from $3/2$ to $2$; see eqs.~(\ref{eq:2.55})-(\ref{eq:2.56}).
+From the integral point of view, the discontinuity of $\alpha$ is due to
+the coalescing of the two saddle points $\tau_1$ and $\tau_2$ to the same value $i\pi$ as $\|x\|\to0$.
+Note that $\theta_1<\pi<\theta_2$ for $\|x\|\neq0$, and that $\theta_1$ and $\theta_2$ both tend to $\pi$ as $\|x\|\to0$, and $\tau=i\pi$ is also a simple pole of the phase function $f(\tau)$.
+For such a case, Frenzen and Wong~\cite{FrenWong} derived a uniform asymptotic approximation in terms of Bessel function;
+see also~\cite[Ch. VII]{Wong}. Their idea is to introduce a rational mapping $\tau \mapsto u$ by
+\begin{equation}\label{eq:mapping}
+-2f(i\eta)=u-\frac{A^2(\sigma)}{u},
+\end{equation}
+where $\sigma=\frac{2y}{\|x\|^2}$ and the function $A(\sigma)$ is determined as follows.
+Note that
+$$
+-2if_\eta(i\eta)\frac{d\tau}{du}=1+\frac{A(\sigma)^2}{u^2}.
+$$
+In order to have a one-to-one mapping in the region of interest, one requires $\frac{d\eta}{du}\neq0$ or $\infty$.
+Note that $f_\eta(i\eta_1)=0$ and $f_\eta(i\eta_2)=0$, thus we let $\tau_1$ and $\tau_2$ correspond to $u=iA(\sigma)$ and $u=-iA(\sigma)$, respectively.
+Therefore,
+\begin{equation}
+A(\sigma)=if(i\eta_1)=i\frac{d^2}{2},
+\end{equation}
+where $d$ is the subRiemannian distance between $(x,y)$ and the origin.
+Here, we have made use of the fact that $f(i\eta_1)=d^2/2$.
+By the transformation $\tau\mapsto u$, the heat kernel (\ref{eq:H-hk}) reduces to
+\begin{equation}\label{eq:4.74}
+p_t(x,y)=\frac{1}{(2\pi t)^3}\int  u^{-1}h(u)\exp\left\{\frac1{t}\left(u-\frac{A(\sigma)^2}{u}\right)\right\}du,
+\end{equation}
+where
+\begin{equation}
+h(u)=uV\big(\tau(u)\big)\frac{d\tau}{du}
+\end{equation}
+is analytic near $u=0$. Recall Schl\"afli's integral representation of the Bessel function $J_\nu(z)$
+(see~\cite[eq. (10.9.19)]{NIST})
+$$
+J_\nu(z)=\frac{1}{2\pi i}\left(\frac{z}{2}\right)^\nu\int_{-\infty}^{(0+)}
+t^{-(\nu+1)}\exp\left\{t-\frac{z^2}{4t}\right\}\,dt.
+$$
+The change of variables $t=\lambda u/2$ leads to
+\begin{equation}
+J_\nu(\lambda z)=\frac{z^{\nu}}{2\pi i}\int_{-\infty}^{(0+)}
+u^{-(\nu+1)}\exp\left\{\frac\lambda2\left(u-\frac{z^2}{u}\right)\right\}\,du.
+\end{equation}
+Comparing the last equation with (\ref{eq:4.74}) yields
+$$
+p_t(x,y)\sim \frac{1}{t^2} J_0\left(\frac{A(\sigma)}{t}\right)a_0(x,y)+O(t^{-1}),
+\qquad \text{as}\quad t\to 0^+,
+$$
+where $a_0(x,y)$ is a function of $x,y$.
+Follow the approach of Fenzen and Wong~\cite{FrenWong}, we can derive an asympttoic expansion
+of the form
+\begin{equation}
+p_t(x_1,x_2,y)\sim \frac{1}{t^2}
+\left\{
+J_0\left(A(\sigma)/t\right)\sum_{s=0}^\infty a_st^s
++\frac{J_1\left(A(\sigma)/t\right)}{A(\sigma)}\sum_{s=0}^\infty b_st^{s+1},
+\right\}
+\end{equation}
+as $t\to 0^+$.
+
+\subsection{Grushin operator}
+In the small-time asymptotics of the heat kernel of the Grushin operator,
+we see that the leading power of $t$, $\alpha$, changes from $1$ to $5/4$
+as $q$ approaches the cut-conjugate point of $q_0$.
+From the integral point of view, this discontinuity of $\alpha$ is due to
+the coalescing of the saddle point $\tau_1$ and the singularity of $W(\tau)$ at $\tau=i\pi$.
+The treatment of such coalesce of critical points can be found in Wong~\cite[Ch. VII, \S 3]{Wong},
+and the uniform asymptotic expansion involves parabolic cylinder functions.
+The discontinuous change of $\alpha$ from $3/2$ to $1$ can be smoothed out in a same manner as in the Heisenberg case.
+Since there is no alternation in the methods, we omit the details here.
+
+\section{Discussions}
+
+We have derived small-time asymptotic expansions for the heat kernels of the Heisenberg subLaplacian and the Grushin operator.
+Our derivation is based on the integral representations, and $1/t$ serves as a large parameter as $t\to0^+$.
+The techniques in deriving asymptotics of integrals, such as the methods of stationary phase and steepest descent, are the main tools here.
+The leading power of $t$ in the expansions of $p_t(q_{_0};q)$ is different for different situations of $q_{_0}$ and $q$.
+This discontinuity of the power $\alpha$ can be smoothed out by the uniform expansion techniques.
+As all the known subelliptic heat kernels have Laplace-type integral representations,
+the techniques described here can also be applied to such cases.
+The two examples we take here are both subelliptic operators on non-compact manifold.
+On the other hand, elliptic heat kernel asymptotics show that the compact cases pose more interesting properties,
+since their eigenvalues are discrete and one can investigate the trace asymptotic expansions.
+In the future work, we shall consider subelliptic heat kernel asymptotics on compact manifolds,
+such as the subLaplacians on the odd-dimension spheres $S^{2n+1}$ considered in~\cite{Greiner}.
+\vskip6pt
+
+
+%\ethics{No part of this research has been conducted on humans or animals.}
+
+\dataccess{There are no primary data in this article.}
+
+\contribution{Both authors contributed equally in the study.}
+
+\ack{
+This research project was initiated when the authors visited the National Center for Theoretical Sciences (NCTS), Hsinchu, Taiwan during January 2013,
+and the final version of the paper was completed while the authors visited NCTS during July 2014.
+They would like to express their profound gratitude to the Director of NCTS, Professor Winnie Li,
+for her invitation and for the warm hospitality extended to them during their stay in Taiwan.
+Both authors would like to thank the two anonymous reviewers
+for their valuable comments and suggestions to improve the
+quality of the paper.
+}
+
+\funding{
+The work of D.-C. Chang is partially supported by Hong Kong
+RGC competitive earmarked research grants $\#$600607, $\#$601410 and a competitive
+research grant at Georgetown University.
+The work of Y. Li is partially supported by a General Research Fund from Hong Kong Research Grants Council
+(Grant no. 201513)
+and the HKBU Strategic Development Fund.}
+
+\conflict{There are no competing interests.}
+
+
+
+
+
+
+
+
+
+
+\appendix
+\section{SubRiemannian geometry}
+\label{sec:A}
+
+Given vector fields $\{X_j\}_{j=1}^k$ on a $n$-dimensional manifold $M$.
+The term \textbf{bracket-generating condition} is the following condition on the vector fields $\{X_j\}_{j=1}^k$,
+or equivalently, on the distribution $\mathcal{D}:=\span\{X_j\}_{j=1}^k$.
+Recall that the Lie bracket of two vector fields $X_i$ and $X_j$ is $[X_i,X_j]=X_iX_j-X_jX_i$.
+One can define a sequence of distributions $\{\D^s\}_{s=1}^\infty$ recursively
+by $\D^1=\D$ and $\D^{s+1}=\D\cup[\D,\D^s]$ for $s=1,2,\cdots$.
+Note that $\D^s\subset TM$ for each $s\geq1$, here $TM$ denotes the tangent bundle of $M$.
+If there exists a positive integer $S$, such that $\D^S=TM$, then we say the vector fields $\{X_j\}_{j=1}^k$ are \textbf{bracket-generating}.
+The smallest integer $S$ such that $\D^S=TM$ is called the \textbf{step} of these vector fields.
+
+\medskip
+
+Assume $\{X_j\}_{j=1}^k$ are bracket-generating vector fields on the $n$-dimensional manifold $M$. Since $k<n$, we have several directions missing.
+However, Chow's theorem~\cite{Chow} showed that one can define a nature metric on $M$. To start,
+consider a curve $\gamma(s):  [0,1]\to M$ whose tangent is in $\D=\span\{X_1,\cdots, X_k\}$ and given by
+$$
+\gamma'(s)=\sum_{j=1}^k a_j(s)X_j.
+$$
+By assuming $\{X_j\}_{j=1}^k$ are orthonormal, one can define the length
+$$
+\ell(\gamma)=\int_0^1 \sqrt{a_1(s)^2+a_2(s)^2+\cdots+a_k(s)^2}\, ds.
+$$
+Such curves with tangents being in $\D$ are called \textbf{horizontal curves} or \textbf{admissible curves}.
+Chow's theorem says the following:
+if the vector fields $\{X_j\}_{j=1}^k$ are bracket-generating, then any two points $q_{_0},q\in M$ can be joined by at least one horizontal curve.
+By minimizing all the lengths of the horizontal curves joining these two points, one can define the distance between $q_{_0}$ and $q$.
+This distance $d(q_{_0},q)$ is known as the Carnot-Carath\'eodory distance (or subRiemannian distance).
+Therefore, Chow's theorem shows that one can define a metric structure $g$ on $M$, but this is not a Riemannian metric.
+The metric space $(M,\D,g)$ is called \textbf{subRiemannian geometry} or \textbf{Carnot-Carath\'eodory space}.
+
+Despite of the similarity in the names, subRiemannian geometries are very different from Riemannian ones. For instance, the geodesic structures are different,
+the local uniqueness of the shortest geodesics for the Riemannian geometries is no longer valid in subRiemannian geometries.
+Another difference is the Hausdorff dimension.
+The Hausdorff dimension of the Riemannian geometry equals to $n$, however the Haussdorff dimension of subRiemannian geometry is larger than $n$.
+Mitchell~\cite{Mit} showed that the Hausdorff dimension of $(M,\D,g)$ can be calculated as
+\begin{equation}\label{eq:Hausdorff}
+Q=\sum_{s=1}^S (\dim \D^{s}-\dim \D^{s-1})s,\qquad \text{with}\quad\dim \D^0=0.
+\end{equation}
+
+\section{Cut points and conjugate points}
+
+Fix a point $q_{_0}\in M$, a point $q$ is a \textbf{conjugate point} of $q_{_0}$
+if there exists a nonzero Jacobi fields $\mathcal{J}$ along one geodesic joining $q_{_0}$ and $q$ such that $\mathcal{J}(q_{_0})=\mathcal{J}(q)=0$.
+An equivalent definition of the conjugate point is by the exponential map, see for example,~\cite{Agrachev}.
+If $q$ is a conjugate point of $q_{_0}$ along a shortest geodesic $\gamma$,
+this geodesic will not be shortest any more after this point $q$.
+This indicates that the distance $d(q_{_0},q)$ as a function of $q$ is not smooth at a conjugate point,
+and the loss of smoothness of $d(q_{_0},q)$ explains why the heat kernel asymptotic behavior changes at a conjugate point.
+
+Take the Grushin plane as an example.
+Given a fixed point $q_{_0}(x_0,y_0)$ with $x_0\neq 0$, a point $q(x,y)$ is a conjugate point of $q_{_0}$ if and only if
+$|y-y_0|=\frac{k\pi}{2}x^2$ and $x=(-1)^kx_0$ for some positive integer $k$.
+However, the small-time asymptotic expansion for the heat kernel changes only at the first two conjugate points corresponding to $k=1$.
+The explanation is as follows.
+The first two conjugate points here are also cut points,
+that is $q\in \mathrm{Cut}(q_{_0})\cup \mathrm{Conj}(q_{_0})$.
+Here, $\mathrm{Cut}(q_{_0})$ and $\mathrm{Conj}(q_{_0})$
+denote the cut locus (the set of all cut points) and the conjugate locus
+(the set of all conjugate points) of $q_{_0}$, respectively.
+To be clear, we recall that $q$ is a \textbf{cut point} of $q_{_0}$ if:
+(i) there are more than one shortest geodesic joining $q$ and $q_{_0}$;
+or (ii) $q$ is a conjugate point of $q_{_0}$ along one shortest geodesic.
+Therefore, for a given point $q_{_0}$,
+there might be points are cut points but not conjugate points, and vice versa.
+Take the Grushin plane as an example for illustration.
+The cut locus of $q_{_0}(0,y_0)$ is $\{(0,y);\,\, y\neq y_0\}$,
+but these points are not conjugate points.
+For the point $q_{_0}(x_0,y_0)$ with $x_0\neq0$, the conjugate points are given above as
+$\{(x,y); \,\, |y-y_0|=\frac{k\pi}{2}x^2,\,\, x=(-1)^k x_0,\,\, k=1,2,3,\cdots \}$,
+but only the first two conjugate points associated with $k=1$ are cut points,
+all the others are not in the cut locus of $q_{_0}$.
+Our result here confirms the observation of Barilari, Boscain and Neel~\cite{BBN},
+that the leading power of $t$ in the subelliptic heat kernel asymptotics changes at the point
+$q\in\mathrm{Conj}(q_{_0})\cup\mathrm{Cut}(q_{_0})$.
+This fact is also noticed by Molchanov~\cite{Mol} for Riemannian case.
+How about the other conjugate points $q\in\mathrm{Conj}(q_{_0})\setminus\mathrm{Cut}(q_{_0})$?
+This happens when $q$ is conjugate along a non-shortest geodesic.
+If we consider all the contributions from each geodesic, these conjugate points will
+change the behavior of exponentially small terms,
+which can not be seen from the asymptotic expansion we consider here.
+\medskip
+
+
+\begin{figure}[!h]
+\begin{centering}
+\includegraphics[width=0.3\textwidth]{G1.eps}
+\hspace{0.2\textwidth}
+\includegraphics[width=0.3\textwidth]{G2.eps}
+\end{centering}
+\caption{Cut points and conjugate points of $q_{_0}$ in the Grushin plane. \newline
+(a) $q_{_0}=(-1,0)$: $\mathrm{Conj}(q_{_0})=\{q_{_{\pm1}},\dots q_{_{\pm k}},\dots\}$, these points are conjugate with $q_{_0}$ along the geodesic plotted in the curve; $\mathrm{Cut}(q_{_0})=\{q_{_1},q_{_{-1}}\}$, so $q_{_1}$ and $q_{_{-1}}$ are the only cut-conjugate points of $q_{_0}$.\newline
+(b) $q_{_0}=(0,0)$: $\mathrm{Cut}(q_{_0})=\{(0,y); y\neq0\}$ and $\mathrm{Conj}(q_{_0})=\emptyset$,
+any point $q(0,y)$ is joined with $q_{_0}$ by two shortest geodesics plotted in a solid and a dotted curves, illustration
+is done for $q=(0,-2\pi)$ and $q=(0,1.28 \pi)$.
+}
+\end{figure}
+
+\section{Scalar curvature}
+\label{sec:C}
+Recall that the scalar curvature is the trace of the Ricci curvature tensor
+\begin{equation}
+R=\sum_{i,j}g^{ij}R_{ij},
+\end{equation}
+where the Ricci tensor can be calculated via the Christoffel symbols
+\begin{equation}
+R_{ij}=\sum_{\ell} \left[\frac{\partial\Gamma^{\ell}_{ij}}{\partial x^{\ell}}-\frac{\partial\Gamma^{\ell}_{i\ell}}{\partial x^{j}}
++\sum_{m}\left(\Gamma^{m}_{ij}\Gamma^{\ell}_{\ell m}-\Gamma^{m}_{i\ell}\Gamma^{\ell}_{j m}\right)\right]
+\end{equation}
+and
+\begin{equation}
+\Gamma^{m}_{ij}=\frac12 \sum_{k}g^{mk}
+\left(\frac{\partial g_{ki}}{\partial x^j}+\frac{\partial g_{kj}}{\partial x^i}-\frac{\partial g_{ij}}{\partial x^k}\right).
+\end{equation}
+
+Consider the Grushin vector fields in (\ref{eq:G-vf}) for $m=1$,
+and the coordinates $(x,y)$ are understood as $(x^1,x^2)$ in the above formulas.
+The metric is given by
+\begin{equation}
+(g_{ij})=\left(\begin{array}{cc}
+1 & 0\\
+0 & x^{-2}
+\end{array}\right),
+\qquad
+(g^{ij})=(g_{ij})^{-1}=\left(\begin{array}{cc}
+1 & 0\\
+0 & {x^2}
+\end{array}\right).
+\end{equation}
+A slight calculation shows
+\begin{equation}
+R(x,y)=-\frac{4}{x^2},\qquad x\neq0.
+\end{equation}
+
+
+
+\begin{thebibliography}{9}
+
+\bibitem{Agrachev}Agrachev AA. 1996
+Exponential mappings for contact sub-Riemannian structures.
+\textit{J. Dynam. Control Systems} \textbf{2}, 321--358.
+(\href{http://dx.doi.org/10.1007/BF02269423}{doi: 10.1007/BF02269423})
+
+\bibitem{BBN}Barilari D, Boscain U, Neel RW. 2012
+Small-time heat kernel asymptotics at the sub-Riemannian cut locus.
+\textit{J. Differential Geom.} \textbf{92}, 373--416.
+(\href{http://projecteuclid.org/euclid.jdg/1354110195}{Article})
+
+\bibitem{BGG}Beals R, Gaveau B, Greiner PC. 2000
+Hamilton-Jacobi theory and the heat kernel on Heisenberg groups.
+\textit{J. Math. Pures Appl.} \textbf{79}, 633--689.
+(\href{http://dx.doi.org/10.1016/S0021-7824(00)00169-0}{doi: 10.1016/S0021-7824(00)00169-0})
+
+\bibitem{BA}Ben Arous G. 1989
+D\'eveloppement asymptotique du noyau de la chaleur hypoelliptique sur la diagonale.
+\textit{Ann. Inst. Fourier} \textbf{39}, 73--99.
+(\href{http://archive.numdam.org/ARCHIVE/AIF/AIF_1989__39_1/AIF_1989__39_1_73_0/AIF_1989__39_1_73_0.pdf}{Article})
+
+\bibitem{BAL1}Ben Arous G, L\'eandre R. 1991
+D\'ecroissance exponentielle du noyau de la chaleur sur la diagonale I.
+\textit{Probab. Th. Rel. Fields} \textbf{90}, 175--202.
+(\href{http://dx.doi.org/10.1007/BF01192161}{doi: 10.1007/BF01192161})
+
+\bibitem{BAL2}Ben Arous G, L\'eandre R. 1991
+D\'ecroissance exponentielle du noyau de la chaleur sur la diagonale II.
+\textit{Probab. Th. Rel. Fields} \textbf{90}, 377--402.
+(\href{http://dx.doi.org/10.1007/BF01193751}{doi: 10.1007/BF01193751})
+
+\bibitem{BM}Brockett RW, Mansouri A. 2009
+Short-time asymptotics of heat kernels for a class of hypoelliptic operators.
+\textit{Amer. J.  Math.}, 1795--1814.
+(\href{http://dx.doi.org/10.1353/ajm.0.0081}{doi: 10.1353/ajm.0.0081})
+
+\bibitem{CC}Calin O, Chang DC. 2008
+SubRiemannian geometry, a variational approach,
+\textit{J. Differential Geom.} \textbf{80}, 23--43.
+(\href{http://projecteuclid.org/euclid.jdg/1217361065}{Article})
+
+
+\bibitem{CCG}Calin O, Chang DC, Greiner P. 2007
+\textit{Geometric Analysis on the Heisenberg Group and Its Generalizations}.
+American Mathematical Society, Providence, RI; International Press, Somerville, MA.
+
+\bibitem{CCHL}Calin O, Chang DC, Hu J, Li Y. 2011
+On heat kernels of a class of degenerate elliptic operators.
+\textit{J. Nonlinear Convex Anal.} \textbf{12}, 309--340.
+(\href{http://www.ybook.co.jp/online2/jncav12-1.html}{Article})
+
+\bibitem{CCGGL}Chang CH, Chang DC, Gaveau B, Greiner P, Lee HP. 2009
+Geometric analysis on a step 2 Grusin operator.
+\textit{Bull. Inst. Math. Acad. Sin. (N.S.)} \textbf{4}, 119--188.
+(\href{http://w3.math.sinica.edu.tw/bulletin_ns/20092/2009201.pdf}{Article})
+
+\bibitem{ChangLi}Chang DC, Li Y. 2012
+SubRiemannian geodesics in the Grushin plane.
+\textit{J. Geom. Anal.} \textbf{22}, 800--826.
+(\href{http://dx.doi.org/10.1007/s12220-011-9215-y}{doi: 10.1007/s12220-011-9215-y})
+
+\bibitem{Chow}Chow WL. 1939
+\"Uber Systeme von Linearen partiellen Differentialgleichungen erster Ordnung.
+\textit{Math. Ann.} \textbf{117}, 98--105.
+(\href{https://eudml.org/doc/160043}{Article})
+
+
+\bibitem{FrenWong}Frenzen CL, Wong R. 1988
+Uniform asymptotic expansions of Laguerre polynomials.
+\textit{SIAM J. Math. Anal.} \textbf{19}, 1232--1248.
+(\href{http://dx.doi.org/10.1137/0519087}{doi: 10.1137/0519087})
+
+\bibitem{Gav}Gaveau B. 1977
+Principe de moindre action, propagation de la chaleur et estim\'ees sous-elliptiques sur certains groupes nilpotents.
+\textit{Acta Math.} \textbf{139}, 95--153.
+(\href{http://dx.doi.org/10.1007/BF02392235}{doi: 10.1007/BF02392235})
+
+\bibitem{Greiner}Greiner P. 2013
+A Hamiltonian approcah to the heat kernel of a subLaplacian on $S^{2n+1}$.
+\textit{Anal. Appl.}, \textbf{11}, aricle no.: 1350035, 62pp.
+(\href{http://dx.doi.org/10.1142/S0219530513500358}{doi: 10.1142/S0219530513500358})
+
+\bibitem{Grushin}Grushin VV. 1970
+On a class of hypoelliptic operators.
+\textit{Math. USSR Sb.} \textbf{12}, 456--473.
+(\href{http://dx.doi.org/10.1070/SM1970v012n03ABEH000931}{doi: 10.1070/SM1970v012n03ABEH000931})
+
+\bibitem{Hor}H\"ormander L. 1967
+Hypoelliptic second order differential equations.
+\textit{Acta Math.}, \textbf{119}, 147--171.
+(\href{http://dx.doi.org/10.1007/BF02392081}{doi: 10.1007/BF02392081})
+
+\bibitem{Hul}Hulanicki A. 1976
+The distribution of energy in the Brownian motion in the Gausssian
+field and analytic hypoellipticity of certain subelliptic operators on the Heisenberg group.
+\textit{Studia Math.} \textbf{56}, 165--173.
+(\href{https://eudml.org/doc/218025}{Article})
+
+\bibitem{Kac}Kac M. 1966
+Can one hear the shape of a drum?
+\textit{Amer. Math. Monthly} \textbf{73}, 1--23.
+(\href{http://dx.doi.org/10.2307/2313748}{doi: 10.2307/2313748})
+
+\bibitem{Lean1}L\'eandre R. 1987
+Majoration en temps petit de la densit\'e d¡¯une diffusion d\'eg\'en\'er\'ee.
+\textit{Probab. Theory Related Fields} \textbf{74}, 289--294.
+(\href{http://dx.doi.org/10.1007/BF00569994}{doi: 10.1007/BF00569994})
+
+\bibitem{Lean2}L\'eandre R. 1987
+Minoration en temps petit de la densit\'e d¡¯une diffusion d\'eg\'en\'er\'ee.
+\textit{J. Funct. Anal.} \textbf{74}, 399--414.
+(\href{http://dx.doi.org/0.1016/0022-1236(87)90031-0p}{doi: 10.1016/0022-1236(87)90031-0})
+
+\bibitem{LopPag}L\'opez JL, Pagola PJ. 2011
+An explicit formula for the coefficients of the saddle point method.
+\textit{Constr. Approx.}, \textbf{33}, 145--162.
+(\href{http://dx.doi.org/10.1007/s00365-010-9089-4}{doi: 10.1007/s00365-010-9089-4})
+
+
+\bibitem{MS}McKean HP Jr., Singer IM. 1967
+Curvature and the eigenvalues of the Laplacian.
+\textit{J. Differential Geom.} \textbf{1}, 43--69.
+(\href{http://projecteuclid.org/euclid.jdg/1214427880}{Article})
+
+\bibitem{Mit}Mitchell J. 1985
+On Carnot-Carath\'eodory metrics.
+\textit{J. Differential Geom.}, \textbf{21}, 35--45.
+(\href{http://projecteuclid.org/euclid.jdg/1214439462}{Article})
+
+\bibitem{Mol}Molchanov SA 1975
+Diffusion processes and Riemannian geometry.
+\textit{Russian Math. Surveys} \textbf{30}, 1--63.
+(\href{http://dx.doi.org/10.1070/RM1975v030n01ABEH001400}{doi: 10.1070/RM1975v030n01ABEH001400})
+
+\bibitem{Nem}Nemes G. 2013
+An explicit formula for the coefficients in Laplace's method.
+\textit{Constr. Approx.}, \textbf{38}, 471--487.
+(\href{http://dx.doi.org/10.1007/s00365-013-9202-6}{doi: 10.1007/s00365-013-9202-6})
+
+
+
+\bibitem{Olver}Olver FWJ. 1997
+\textit{Asymptotics and Special Functions}.
+ A. K. Peters, Wellesley, MA.
+
+\bibitem{NIST}Olver FWJ, Lozier DW, Boisvert RF, Clark CW. 2010
+\textit{NIST Handbook of Mathematical Functions}.
+Cambridge University Press, New York, 2010.
+(\url{http://dlmf.nist.gov})
+
+\bibitem{SegMan}S\'eguin C, Mansouri A. 2012
+Short-time asymptotics of heat kernels of hypoelliptic Laplacians on unimodular Lie groups.
+\textit{J. Funct. Anal.} \textbf{262}, 3891--3928.
+(\href{http://dx.doi.org/10.1016/j.jfa.2012.02.004}{doi: 10.1016/j.jfa.2012.02.004})
+
+
+\bibitem{Var1}Varadhan SRS. 1967
+On the behaviour of the fundamental solution of the heat equation with variable coefficients.
+\textit{Comm. Pure Appl. Math.} \textbf{20}, 431--455.
+(\href{http://dx.doi.org/10.1002/cpa.3160200210}{doi: 10.1002/cpa.3160200210})
+
+\bibitem{Var2}Varadhan SRS. 1967
+Diffusion processes in a small time interval.
+\textit{Comm. Pure Appl. Math.} \textbf{20}, 659--685.
+(\href{http://dx.doi.org/10.1002/cpa.3160200404}{doi: 10.1002/cpa.3160200404})
+
+\bibitem{Woj}Wojdylo J. 2006
+Computing the coefficients in Laplace's method.
+\textit{SIAM Rev.}, \textbf{48}, 76--96.
+(\href{http://dx.doi.org/10.1137/S0036144504446175}{doi: 10.1137/S0036144504446175})
+
+\bibitem{Wong}Wong R. 2001
+\textit{Asymptotic Approximation of Integrals}.
+Academic Press, Boston, 1989; Reprinted by SIAM, Philadelpha.
+
+\bibitem{Weyl}Weyl H. 1911.
+\"{U}ber die asymptotische Verteilung der Eigenwerte,
+\textit{Nachrichten der K\"{o}niglichen Gesellschaft der Wissenschaften zu G\"{o}ttingen}, 110--117.
+(\href{https://eudml.org/doc/58792}{Article})
+
+\end{thebibliography}
+
+
+
+\end{document}
